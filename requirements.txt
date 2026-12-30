@@ -1,8 +1,18 @@
+# Decentralized Multi-Agent Control
+# Python dependencies
+
+# Numerical computing
 numpy
 scipy
+
+# Mathematical optimization
 cvxpy
-matplotlib
-ipython
 osqp
 scs
-os
+
+# Data visualization and animation
+matplotlib
+
+# Interactive execution
+ipython
+jupyter
