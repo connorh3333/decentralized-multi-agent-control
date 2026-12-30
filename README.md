@@ -1,106 +1,271 @@
-# CSCE-635---A.I.-for-Robotics-Final-Project---Connor-Hill
+# Decentralized Multi-Agent Control
 
-# Risk-aware Safe Control for Decentralized Multi-Agent Systems
+**Connor Hill | Texas A&M University | CSCE 635 – Artificial Intelligence for Robotics**
 
-# Overview
+## Project Overview
 
-This project takes the control framework proposed in the paper titled "Risk-aware Safe Control for Decentralized Multi-Agent Systems"
-and implements it into code. After implementing the decentralized risk-aware controller, the code is then tested using the following scenarios proposed
-in the paper:
+This project explores risk-aware decentralized control for autonomous multi-agent systems operating under uncertainty.
 
-Scenario 1 - Ramp Merging with 3 Vehicles
-Scenario 2 - Multi-agent Position Swapping with 6 Agents
+I implemented a decentralized control framework that enables multiple autonomous agents to coordinate their movements, dynamically distribute collision avoidance responsibilities, and navigate toward their individual objectives.
 
-## Paper Reference
+The framework incorporates mathematical optimization, probabilistic risk estimation, and control barrier functions to address collision avoidance in dynamic environments.
 
-**Paper:** Risk-Aware Safe Control for Decentralized Multi-Agent Systems via Dynamic Responsibility Allocation  
-**Authors:** Yiwei Lyu, Wenhao Luo, and John M. Dolan  
-**Conference:** IROS 2023
+Two simulation scenarios were developed to evaluate the controller's behavior and performance.
 
-## Method Implementation
+- Highway ramp merging involving three autonomous vehicles.
+- Position swapping involving six autonomous agents.
 
-The following methods/functions were implemented from the paper in order to recreate the framework's algorithm:
+## Technologies Used
 
-1.) Conditional Value at Risk using confidence level alpha
-2.) Pairwise safety function
-3.) Pairwise safety loss between two agents
-4.) Aggregated risk for each agent
-5.) Dynamical responsibility allocation
-6.) Decentralized minimum safety controller
-7.) Quadratic programming-based control optimization
+- Python
+- NumPy
+- SciPy
+- CVXPY
+- Matplotlib
+- OSQP
+- SCS
+- Jupyter Notebook
+- FFmpeg
 
+## Technical Concepts
+
+- Artificial Intelligence for Robotics
+- Decentralized Multi-Agent Systems
+- Autonomous Navigation
+- Control Barrier Functions (CBFs)
+- Conditional Value at Risk (CVaR)
+- Dynamic Responsibility Allocation
+- Quadratic Programming
+- Constrained Optimization
+- Probabilistic Risk Assessment
+- Collision Avoidance
+- Computational Simulation
+
+## Research Background
+
+This project implements a simplified reproduction of the following research paper.
+
+**Risk-Aware Safe Control for Decentralized Multi-Agent Systems via Dynamic Responsibility Allocation**
+
+- **Authors:** Yiwei Lyu, Wenhao Luo, and John M. Dolan
+- **Conference:** IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)
+- **Year:** 2023
+
+The objective was to reproduce the underlying mathematical framework, implement its control algorithms, and evaluate their behavior through simulated multi-agent interactions.
+
+## Control Framework
+
+### 1. Conditional Value at Risk
+
+Conditional Value at Risk (CVaR) is used to estimate the severity of potential outcomes under uncertainty.
+
+The implementation uses sampled uncertainty values to estimate risk associated with interactions between neighboring agents.
+
+### 2. Pairwise Safety Functions
+
+A pairwise safety function evaluates the separation between two agents relative to a specified safety distance.
+
+These functions provide the mathematical foundation for constructing collision avoidance constraints.
+
+### 3. Risk Assessment
+
+Each agent evaluates potential safety losses associated with its neighboring agents.
+
+These individual risk estimates are aggregated to determine the agent's overall risk exposure.
+
+### 4. Dynamic Responsibility Allocation
+
+Collision avoidance responsibilities are dynamically distributed between interacting agents according to their estimated risk.
+
+This allows the controller to adjust how much responsibility each agent assumes during an interaction.
+
+### 5. Decentralized Control Optimization
+
+Each agent independently solves a constrained optimization problem to determine an appropriate control action.
+
+The optimization objective minimizes deviation from the agent's nominal control input while satisfying applicable safety and control constraints.
+
+Quadratic programming is implemented using CVXPY with OSQP and SCS as supported solvers.
+
+## Experimental Scenarios
+
+### Scenario 1 — Autonomous Highway Ramp Merging
+
+Three autonomous vehicles navigate a simulated highway merging environment.
+
+The controller must coordinate vehicle movements while accounting for safety constraints and uncertainty.
+
+The simulation evaluates vehicle trajectories, pairwise distances, and individual risk exposure.
+
+#### Vehicle Trajectories
+
+![Ramp Merging Trajectories](results/scenario1_trajectories.png)
+
+#### Pairwise Vehicle Distances
+
+![Pairwise Distances](results/scenario1_pairwise_distances.png)
+
+#### Individual Risk Assessment
+
+![Risk Assessment](results/scenario1_risks.png)
+
+#### Performance Across 50 Trials
+
+The ramp merging experiment is repeated across 50 trials using sampled initial conditions to investigate controller behavior across different starting configurations.
+
+![50 Trial Distance Results](results/scenario1_50_trial_distances.png)
+
+### Scenario 2 — Multi-Agent Position Swapping
+
+Six autonomous agents navigate toward assigned goal positions while interacting with one another.
+
+This scenario evaluates the coordination challenges that arise when multiple agents must navigate through a shared environment.
+
+Two controller configurations are compared.
+
+- A baseline controller without risk-aware responsibility allocation.
+- A risk-aware decentralized controller with dynamic responsibility allocation.
+
+#### Baseline Controller
+
+![Baseline Controller](results/scenario2_baseline_trajectory.png)
+
+#### Risk-Aware Decentralized Controller
+
+![Risk-Aware Controller](results/scenario2_risk_aware_trajectory.png)
+
+#### Simulation Animation
+
+[Watch the Multi-Agent Position Swapping Simulation](results/scenario2_risk_aware_animation.mp4)
 
 ## Repository Structure
 
-- project_code
-  - AI_Robotics_Project.ipynb
-  - ai_robotics_project.py
+```text
+decentralized-multi-agent-control/
+├── project_code/
+│   ├── AI_Robotics_Project.ipynb
+│   └── ai_robotics_project.py
+├── results/
+│   ├── scenario1_50_trial_distances.png
+│   ├── scenario1_trajectories.png
+│   ├── scenario1_pairwise_distances.png
+│   ├── scenario1_risks.png
+│   ├── scenario2_risk_aware_trajectory.png
+│   ├── scenario2_baseline_trajectory.png
+│   └── scenario2_risk_aware_animation.mp4
+├── AI_Robotics_Project_Report.pdf
+├── requirements.txt
+└── README.md
+```
 
- - results
-   - scenario1_50_trial_distances.png
-   - scenario1_trajectories.png
-   - scenario1_pairwise_distances.png
-   - scenario1_risks.png
-   - scenario2_risk_aware_trajectory.png
-   - scenario2_baseline_trajectory.png
-   - scenario2_risk_aware_animation.mp4
+## Installation
 
-- README.md
+### 1. Clone the Repository
 
-- AI_Robotics_Project_Report.pdf
+```bash
+git clone https://github.com/connorh3333/decentralized-multi-agent-control.git
+cd decentralized-multi-agent-control
+```
 
-- requirements.txt
+### 2. Create a Virtual Environment
 
+```bash
+python -m venv .venv
+```
 
-## Installation Instructions
+Activate the virtual environment on Windows PowerShell.
 
-If not already installed, install the required python packages with
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
 
-'''bash
-pip install -r requirements.txt
+Activate the virtual environment on macOS or Linux.
 
-NOTE:
-Do this you do not already have these dependencies installed:
-- numpy
-- scipy
-- cvxpy
-- matplotlib
-- ipython
-- osqp
-- scs
+```bash
+source .venv/bin/activate
+```
 
-## How to Run
-.ipynb file:
-Run in Google Colab, Jupyter Notebook or other .ipynb compatible code software
+### 3. Install Dependencies
 
-.py file:
-Download and run the following in your terminal
+```bash
+python -m pip install -r requirements.txt
+```
 
-'''bash
-python ai_robotics_project.py
+FFmpeg must also be installed and available on your system PATH to generate MP4 animations.
 
-The following will be executed:
-- The plots for Scenario 1 will be displayed
-  - The distances for 50 trials
-  - The pairwise distances for a single trial
-  - The trajectories for a single trial
-  - The total risks for a single trial
-- The relevant plots for Scenario 2
-  - The trajectories for the baseline controller
-  - The trajectories for the risk-aware decentralized controller
-- An mp4 video of the trajectories for the risk-aware decentralized controller
+## Running the Project
 
-Note: The MP4 animation requires ffmpeg. In Google Colab, ffmpeg is usually already installed. On a local machine, install ffmpeg if the animation save step fails.
+### Option 1 — Python Script
 
+From the repository's root directory, run the following command.
 
-## Notes and Limitations
+```bash
+python project_code/ai_robotics_project.py
+```
 
-This project is a simplified reproduction of the original paper. Some differences from the paper include:
+The script executes both experimental scenarios and generates the corresponding plots and animation in the `results/` directory.
 
-- The simulations are simplified versions of the original experiments.
-- Some parameters, such as the safety radius and uncertainty settings, may differ from the paper.
-- CVaR is estimated using a finite number of random samples.
-- Scenario 2 uses a right-hand sidestep heuristic to help reduce deadlock.
+Running the script may overwrite existing simulation outputs.
 
-Because of these simplifications, the results should be interpreted as a reproduction attempt rather than an exact replication of every reported result.
+### Option 2 — Jupyter Notebook
 
+Open the following notebook using Google Colab, Jupyter Notebook, or a compatible development environment.
+
+[AI Robotics Project Notebook](project_code/AI_Robotics_Project.ipynb)
+
+Execute the notebook cells sequentially after installing the required dependencies.
+
+## Project Report
+
+The accompanying research report provides additional information about the mathematical framework, implementation, experimental methodology, and results.
+
+[View the Complete Project Report](AI_Robotics_Project_Report.pdf)
+
+## Limitations
+
+This project is a simplified reproduction of the original research framework.
+
+The following implementation considerations should be taken into account.
+
+- The simulation environments simplify the original experimental scenarios.
+- Safety radii and uncertainty parameters may differ from the original research.
+- CVaR is approximated using a finite number of random samples.
+- Scenario 2 incorporates a right-hand sidestep heuristic to reduce deadlock.
+- Random sampling may produce differences between simulation runs.
+- The simulations do not establish safety guarantees for real-world deployment.
+
+## Future Improvements
+
+- Evaluate the controller with larger numbers of autonomous agents.
+- Investigate alternative responsibility allocation strategies.
+- Improve computational efficiency during optimization.
+- Introduce dynamic obstacles and more complex environments.
+- Evaluate performance under different uncertainty distributions.
+- Investigate reinforcement learning approaches for decentralized coordination.
+- Compare controller performance using additional quantitative safety metrics.
+
+## Skills Demonstrated
+
+- Autonomous agent development
+- Multi-agent coordination
+- Mathematical modeling
+- Constrained optimization
+- Numerical simulation
+- Probabilistic risk assessment
+- Research paper implementation
+- Algorithm development
+- Experimental analysis
+- Data visualization
+
+## Author
+
+**Connor Hill**
+
+Graduate Student  
+Texas A&M University
+
+- [GitHub Profile](https://github.com/connorh3333)
+
+## Academic Background
+
+This project was developed as part of CSCE 635 – Artificial Intelligence for Robotics at Texas A&M University.
